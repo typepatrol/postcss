@@ -56,11 +56,11 @@
     "test:lint": "eslint .",
     "test:types": "check-dts",
     "test:version": "node ./test/version.js",
-    "test:coverage": "c8 pnpm unit",
+    "test:coverage": "pnpm unit",
     "test:integration": "node ./test/integration.js",
     "test:size": "size-limit",
     "test": "FORCE_COLOR=1 pnpm run /^test:/",
-    "unit": "uvu -r ts-node/register/transpile-only test \"\\.test\\.(ts|js)$\"",
+    "unit": "c8 uvu -r ts-node/register/transpile-only test \"\\.test\\.(ts|js)$\"",
     "old": "uvu -r ../../../../../../../test/old-node.js -r ts-node/register/transpile-only test \"\\.test\\.(ts|js)$\""
   },
   "funding": [
@@ -114,7 +114,10 @@
       "lib/map-generator.js"
     ],
     "lines": 100,
-    "reporter": "lcov",
+    "reporter": [
+      "text",
+      "lcov"
+    ],
     "check-coverage": true
   },
   "simple-git-hooks": {
