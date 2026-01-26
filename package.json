@@ -61,6 +61,9 @@
     "test:size": "size-limit",
     "test": "FORCE_COLOR=1 pnpm run /^test:/",
     "unit": "c8 uvu -r ts-node/register/transpile-only test \"\\.test\\.(ts|js)$\"",
+    "unit:no-clean": "c8 --no-clean uvu -r ts-node/register/transpile-only test \"\\.test\\.(ts|js)$\"",
+    "unit:clean": "rm -rf coverage .nyc_output",
+    "unit:report": "c8 report --reporter=text --reporter=lcov",
     "old": "uvu -r ../../../../../../../test/old-node.js -r ts-node/register/transpile-only test \"\\.test\\.(ts|js)$\""
   },
   "funding": [
